@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Reader</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body data-pane="list">
+  <nav class="rail" aria-label="Sources">
+    <header class="rail-head">
+      <h1>Reader</h1>
+      <button id="refresh" class="quiet" type="button">Refresh</button>
+    </header>
+    <ul id="views" class="nav-list"></ul>
+    <h2>Sources</h2>
+    <ul id="sources" class="nav-list"></ul>
+    <button id="add-source" class="quiet add" type="button">Add source</button>
+    <button id="open-theme" class="quiet add" type="button">Appearance</button>
+    <button id="open-keys" class="quiet add" type="button">Shortcuts</button>
+  </nav>
+
+  <section class="list" aria-label="Articles">
+    <header class="list-head">
+      <div class="list-title">
+        <button id="open-rail" class="quiet narrow-only" type="button">Sources</button>
+        <h2 id="list-name">All</h2>
+        <button id="remove-source" class="quiet" type="button" hidden>Remove</button>
+        <div id="layouts" class="layouts" role="group" aria-label="List layout"></div>
+        <button id="read-all" class="quiet" type="button">Mark all read</button>
+      </div>
+      <input id="search" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off">
+      <p id="source-error" class="notice" hidden></p>
+      <button id="fresh" class="fresh" type="button" hidden>Show new articles</button>
+    </header>
+    <div id="articles" class="articles"></div>
+  </section>
+
+  <main id="reader" class="reader" tabindex="-1"></main>
+
+  <section class="player" aria-label="Music For Programming">
+    <button id="music-play" class="primary" type="button">Play</button>
+    <select id="music-episode" aria-label="Mix" disabled>
+      <option value="" disabled selected>Music For Programming</option>
+    </select>
+    <button id="music-latest" class="quiet" type="button" disabled>Latest</button>
+    <button id="music-random" class="quiet" type="button" disabled>Random</button>
+    <input id="music-seek" type="range" min="0" max="1" step="1" value="0" aria-label="Position" disabled>
+    <span id="music-time" class="time"></span>
+    <span id="music-status" class="time" role="status" hidden></span>
+    <label class="volume">Volume <input id="music-volume" type="range" min="0" max="1" step="0.05"></label>
+    <a id="music-page" class="quiet" target="_blank" rel="noopener noreferrer" hidden>Track list</a>
+  </section>
+
+  <dialog id="add-dialog" aria-labelledby="add-title">
+    <form id="add-form">
+      <h2 id="add-title">Add a source</h2>
+      <label for="add-url">Site or feed address</label>
+      <input id="add-url" type="text" inputmode="url" placeholder="example.com" autocomplete="off" spellcheck="false" required>
+      <p id="add-error" class="notice" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" class="quiet" data-close>Cancel</button>
+        <button type="submit" class="primary">Add source</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="theme-dialog" aria-labelledby="theme-title">
+    <form id="theme-form">
+      <h2 id="theme-title">Appearance</h2>
+      <fieldset class="themes">
+        <legend>Colors</legend>
+        <label><input type="radio" name="theme" value="pine"><span class="swatch" data-theme="pine">Pine</span></label>
+        <label><input type="radio" name="theme" value="sepia"><span class="swatch" data-theme="sepia">Sepia</span></label>
+        <label><input type="radio" name="theme" value="ocean"><span class="swatch" data-theme="ocean">Ocean</span></label>
+        <label><input type="radio" name="theme" value="plum"><span class="swatch" data-theme="plum">Plum</span></label>
+        <label><input type="radio" name="theme" value="rose"><span class="swatch" data-theme="rose">Rose</span></label>
+        <label><input type="radio" name="theme" value="graphite"><span class="swatch" data-theme="graphite">Graphite</span></label>
+      </fieldset>
+      <fieldset class="modes">
+        <legend>Light or dark</legend>
+        <label><input type="radio" name="mode" value="auto"><span>Match system</span></label>
+        <label><input type="radio" name="mode" value="light"><span>Light</span></label>
+        <label><input type="radio" name="mode" value="dark"><span>Dark</span></label>
+      </fieldset>
+      <fieldset class="modes">
+        <legend>Article text size</legend>
+        <label><input type="radio" name="text" value="small"><span>Small</span></label>
+        <label><input type="radio" name="text" value="medium"><span>Medium</span></label>
+        <label><input type="radio" name="text" value="large"><span>Large</span></label>
+        <label><input type="radio" name="text" value="huge"><span>Huge</span></label>
+      </fieldset>
+      <fieldset class="modes">
+        <legend>Article font</legend>
+        <label><input type="radio" name="font" value="serif"><span>Serif</span></label>
+        <label><input type="radio" name="font" value="sans"><span>Sans</span></label>
+      </fieldset>
+      <label class="check"><input id="scroll-read" type="checkbox"> Mark articles read as I scroll past them</label>
+      <div class="actions">
+        <button type="submit" class="primary">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="keys-dialog" aria-labelledby="keys-title">
+    <h2 id="keys-title">Keyboard shortcuts</h2>
+    <dl class="keys">
+      <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next and previous article</dd>
+      <dt><kbd>s</kbd></dt><dd>Save the open article</dd>
+      <dt><kbd>m</kbd></dt><dd>Mark it read or unread</dd>
+      <dt><kbd>o</kbd></dt><dd>Open the original</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close the article</dd>
+      <dt><kbd>v</kbd></dt><dd>Change the list layout</dd>
+      <dt><kbd>/</kbd></dt><dd>Search</dd>
+      <dt><kbd>p</kbd></dt><dd>Play or pause music</dd>
+      <dt><kbd>?</kbd></dt><dd>Show these shortcuts</dd>
+    </dl>
+    <div class="actions"><button type="button" class="primary" data-close>Done</button></div>
+  </dialog>
+
+  <dialog id="remove-dialog" aria-labelledby="remove-title">
+    <form id="remove-form">
+      <h2 id="remove-title"></h2>
+      <p id="remove-text"></p>
+      <div class="actions">
+        <button type="button" class="quiet" data-close>Cancel</button>
+        <button type="submit" class="danger">Remove source</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

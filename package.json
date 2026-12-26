@@ -1,0 +1,21 @@
+{
+  "name": "local-rss-reader",
+  "version": "1.0.0",
+  "description": "A calm RSS reader that runs on your own computer",
+  "license": "MIT",
+  "repository": "github:constAlex/local-rss-reader",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/index.js --open",
+    "serve": "node server/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "sanitize-html": "^2.19.0"
+  }
+}
