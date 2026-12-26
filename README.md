@@ -21,6 +21,33 @@ been tested on a Mac. Keep the terminal open while you read, and press Ctrl+C to
 
 To use another port: `PORT=4400 npm start`
 
+## Use it as a Mac app
+
+macOS can give the reader its own window and Dock icon. You need macOS Sonoma 14 or later, and the project installed as
+described above.
+
+1. In the `local-rss-reader` folder, start the reader:
+
+   ```bash
+   npm run serve
+   ```
+
+2. Open http://localhost:4321 in Safari.
+3. Choose **File > Add to Dock**, name it "Reader" and click **Add**.
+
+Reader is now in your Dock and in the Applications folder inside your home folder.
+
+If you prefer Chrome, open the same address there and choose **More (⋮) > Cast, save, and share > Install page as app**.
+
+Good to know:
+
+- The app is a window onto the reader, so the reader has to be running. Start it with `npm run serve` before you open the
+  app, and keep the terminal open.
+- Articles, history and saved items are the same in the app and in your browser.
+- With Safari, the app keeps its own appearance, list layout and music position, so choose your theme again there.
+- **To remove it:** drag Reader from the Applications folder inside your home folder to the Trash. In Chrome, open the
+  app and choose **More (⋮) > Uninstall**. Your articles stay in the project's `data` folder.
+
 ## Features
 
 - **Lists:** magazine, cards or titles only, grouped by day, with search across everything stored
